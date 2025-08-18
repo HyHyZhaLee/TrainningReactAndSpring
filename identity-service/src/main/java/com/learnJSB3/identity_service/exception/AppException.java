@@ -1,18 +1,15 @@
 package com.learnJSB3.identity_service.exception;
 
-public class AppException extends RuntimeException {
-    public AppException(ErrorCode errorCode) {
-        super(errorCode.getMessage());
-        this.errorCode = errorCode;
-    }
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
+public class AppException extends RuntimeException {
     private ErrorCode errorCode;
 
-    public ErrorCode getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(ErrorCode errorCode) {
+    public AppException(ErrorCode errorCode) {
+        super(errorCode.getMessage());
         this.errorCode = errorCode;
     }
 }

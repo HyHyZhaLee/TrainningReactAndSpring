@@ -31,10 +31,10 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiResponse> handlingValidation(MethodArgumentNotValidException exception){
         String enumKey = exception.getFieldError().getDefaultMessage();
 
-        errorCode = ErrorCode.INVALID_KEY;
+        ErrorCode errorCode = ErrorCode.INVALID_KEY;
 
         try{
-            ErrorCode errorCode = ErrorCode.valueOf(enumKey);
+            errorCode = ErrorCode.valueOf(enumKey);
         } catch (IllegalArgumentException e){
 
         }
